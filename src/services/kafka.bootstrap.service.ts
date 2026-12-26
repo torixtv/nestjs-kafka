@@ -11,6 +11,7 @@ import { KafkaHandlerRegistry } from './kafka.registry';
 import { KafkaRetryService } from './kafka.retry.service';
 import { KafkaDlqService } from './kafka.dlq.service';
 import { KafkaConsumerService } from './kafka.consumer.service';
+import { logKafkajsIdleTimerPatch } from '../patches/kafkajs-idle-timer';
 
 @Injectable()
 export class KafkaBootstrapService implements OnApplicationBootstrap {
@@ -31,6 +32,7 @@ export class KafkaBootstrapService implements OnApplicationBootstrap {
     }
 
     this.logger.log('🚀 Starting Kafka bootstrap sequence...');
+    logKafkajsIdleTimerPatch();
 
     try {
       // Step 1: Initialize handler registry (discover @EventHandler decorators)

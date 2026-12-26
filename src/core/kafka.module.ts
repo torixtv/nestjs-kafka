@@ -18,6 +18,7 @@ import { KafkaConsumerService } from '../services/kafka.consumer.service';
 import { KafkaBootstrapService } from '../services/kafka.bootstrap.service';
 import { KafkaMonitoringController } from '../monitoring/kafka-monitoring.controller';
 import { mergeWithEnvironmentConfig } from '../utils/config.utils';
+import '../patches/kafkajs-idle-timer';
 import { KafkaHealthIndicator } from '../health';
 
 @Global()
